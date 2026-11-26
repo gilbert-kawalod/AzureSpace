@@ -1,0 +1,10 @@
+<?php
+
+class AuthController{
+    public function showLogin(){
+        if (isset($_SESSION['user'])){
+            // blom ada
+        }
+        require BASE_PATH . '/app/views/login.php';
+    }
+}
