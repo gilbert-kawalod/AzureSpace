@@ -9,8 +9,13 @@ define('BASE_PATH', dirname(__DIR__));
 require BASE_PATH . '/config/database.php';
 require BASE_PATH . '/app/Core/Auth.php';
 require BASE_PATH . '/app/Models/User.php';
+require BASE_PATH . '/app/Controller/BaseController.php';
 require BASE_PATH . '/app/Controller/AuthController.php';
 require BASE_PATH . '/app/Controller/DashboardController.php';
+require BASE_PATH . '/app/Controller/ReservationController.php';
+require BASE_PATH . '/app/Controller/ScheduleController.php';
+require BASE_PATH . '/app/Controller/ReportController.php';
+require BASE_PATH . '/app/Controller/SettingsController.php';
 
 $page = $_GET['page'] ?? (Auth::check() ? 'dashboard' : 'login');
 
@@ -22,11 +27,19 @@ switch ($page) {
         (new AuthController)->loginProcess();
         break;
     case 'dashboard':
+        (new DashboardController)->index();
+        break;
     case 'reservations':
+        (new ReservationController)->index();
+        break;
     case 'schedule':
+        (new ScheduleController)->index();
+        break;
     case 'reports':
+        (new ReportController)->index();
+        break;
     case 'settings':
-        (new DashboardController)->index($page);
+        (new SettingsController)->index();
         break;
     case 'logout':
         (new AuthController)->logout();
