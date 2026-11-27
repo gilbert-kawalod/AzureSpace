@@ -12,6 +12,8 @@
         <link rel="stylesheet" href="assets/css/dashboard.css">
     <?php elseif ($page === 'schedule'): ?>
         <link rel="stylesheet" href="assets/css/schedule.css">
+    <?php elseif ($page === 'reservations'): ?>
+        <link rel="stylesheet" href="assets/css/reservations.css">
     <?php endif; ?>
     <script src="assets/js/workspace.js" defer></script>
 </head>

@@ -11,6 +11,7 @@ require BASE_PATH . '/app/Core/Auth.php';
 require BASE_PATH . '/app/Models/User.php';
 require BASE_PATH . '/app/Models/Dashboard.php';
 require BASE_PATH . '/app/Models/Schedule.php';
+require BASE_PATH . '/app/Models/Reservation.php';
 require BASE_PATH . '/app/Controller/BaseController.php';
 require BASE_PATH . '/app/Controller/AuthController.php';
 require BASE_PATH . '/app/Controller/DashboardController.php';
@@ -33,6 +34,12 @@ switch ($page) {
         break;
     case 'reservations':
         (new ReservationController)->index();
+        break;
+    case 'reservation-create':
+        (new ReservationController)->create();
+        break;
+    case 'reservation-edit':
+        (new ReservationController)->edit();
         break;
     case 'schedule':
         (new ScheduleController)->index();

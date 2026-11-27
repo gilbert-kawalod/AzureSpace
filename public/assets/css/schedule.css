@@ -242,16 +242,6 @@
     text-align: center;
 }
 
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    clip-path: inset(50%);
-}
-
 @media (max-width: 760px) {
     .schedule-page {
         gap: 14px;

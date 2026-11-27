@@ -171,7 +171,7 @@ $paymentLabels = [
                                 <td><?= htmlspecialchars(substr($reservation['start_time'], 0, 5) . '–' . substr($reservation['end_time'], 0, 5), ENT_QUOTES, 'UTF-8') ?></td>
                                 <td>Rp <?= number_format((float) $reservation['total'], 0, ',', '.') ?></td>
                                 <td>
-                                    <span class="status-badge status-<?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>">
+                                    <span>
                                         <?= htmlspecialchars($statusLabels[$status] ?? $status, ENT_QUOTES, 'UTF-8') ?>
                                     </span>
                                 </td>

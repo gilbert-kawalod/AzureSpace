@@ -1,7 +1,8 @@
 :root {
     font-family: "Inter", Arial, sans-serif;
     color: #555b64;
-    background: #f4f8ff;
+    --workspace-background: #FCFCFF;
+    background: var(--workspace-background);
     --blue: #016EFB;
     --line: #dedfe3;
     --sidebar-width: 270px;
@@ -15,7 +16,7 @@ body {
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
-    background: #f4f8ff;
+    background: var(--workspace-background);
 }
 
 .sidebar {
@@ -169,6 +170,34 @@ body {
 
 .page-content {
     min-height: calc(100vh - 64px);
+}
+
+.status-badge {
+    display: inline-block;
+    color: #68717b;
+    font-size: 10px;
+}
+
+.status-ordered {
+    color: #016EFB;
+}
+
+.status-completed {
+    color: #00c42a;
+}
+
+.status-cancelled {
+    color: #9b5b5b;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
 }
 
 .menu-toggle,
