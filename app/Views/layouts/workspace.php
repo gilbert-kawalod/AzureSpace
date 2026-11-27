@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> | AzureSpace</title>
+    <link rel="stylesheet" href="assets/css/workspace.css">
+    <script src="assets/js/workspace.js" defer></script>
+</head>
+<body>
+    <?php
+    $weekdays = [1 => 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+    $months = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $dateLabel = $weekdays[(int) date('N')] . ', ' . date('d') . ' ' . $months[(int) date('n')] . ' ' . date('Y');
+    ?>
+    <button class="sidebar-backdrop" type="button" aria-label="Tutup menu" data-sidebar-close></button>
+
+    <?php require BASE_PATH . '/app/Views/layouts/partials/sidebar.php'; ?>
+
+    <div class="workspace-main">
+        <header class="topbar">
+            <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" data-sidebar-toggle>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></h1>
+            <time class="topbar-date" datetime="<?= date('Y-m-d') ?>"><?= $dateLabel ?></time>
+        </header>
+
+        <main class="page-content"></main>
+    </div>
+</body>
+</html>
