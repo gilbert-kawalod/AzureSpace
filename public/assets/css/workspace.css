@@ -4,7 +4,7 @@
     background: #f4f8ff;
     --blue: #016EFB;
     --line: #dedfe3;
-    --sidebar-width: 244px;
+    --sidebar-width: 270px;
 }
 
 * {
@@ -36,9 +36,10 @@ body {
     height: 100px;
     flex: 0 0 45px;
     align-items: center;
-    width: 190px;
+    width: 200px;
     padding: 0;
     margin-bottom: 30px;
+    margin-left: 15px;
     overflow: hidden;
 }
 

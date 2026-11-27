@@ -9,6 +9,8 @@ define('BASE_PATH', dirname(__DIR__));
 require BASE_PATH . '/config/database.php';
 require BASE_PATH . '/app/Core/Auth.php';
 require BASE_PATH . '/app/Models/User.php';
+require BASE_PATH . '/app/Models/Dashboard.php';
+require BASE_PATH . '/app/Models/Schedule.php';
 require BASE_PATH . '/app/Controller/BaseController.php';
 require BASE_PATH . '/app/Controller/AuthController.php';
 require BASE_PATH . '/app/Controller/DashboardController.php';

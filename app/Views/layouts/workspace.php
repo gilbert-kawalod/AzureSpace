@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> | AzureSpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/workspace.css">
+    <?php if ($page === 'dashboard'): ?>
+        <link rel="stylesheet" href="assets/css/dashboard.css">
+    <?php elseif ($page === 'schedule'): ?>
+        <link rel="stylesheet" href="assets/css/schedule.css">
+    <?php endif; ?>
     <script src="assets/js/workspace.js" defer></script>
 </head>
 <body>
@@ -31,7 +36,11 @@
             <time class="topbar-date" datetime="<?= date('Y-m-d') ?>"><?= $dateLabel ?></time>
         </header>
 
-        <main class="page-content"></main>
+        <main class="page-content">
+            <?php if ($contentViewPath !== null): ?>
+                <?php require $contentViewPath; ?>
+            <?php endif; ?>
+        </main>
     </div>
 </body>
 </html>

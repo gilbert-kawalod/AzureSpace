@@ -5,7 +5,7 @@ class AuthController{
         if (Auth::check()){
             header('Location: index.php?page=dashboard');
         }
-        require BASE_PATH . '/app/views/login.php';
+        require BASE_PATH . '/app/Views/login.php';
     }
 
     public function loginProcess(){

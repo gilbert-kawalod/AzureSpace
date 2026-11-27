@@ -45,7 +45,7 @@ CREATE TABLE reservations (
   end_time         TIME         NOT NULL,
   total            DECIMAL(12,2) NOT NULL,
   payment_status   ENUM('unpaid','paid') NOT NULL DEFAULT 'unpaid',
-  status           ENUM('confirmed','completed','cancelled') NOT NULL DEFAULT 'confirmed',
+  status           ENUM('ordered','completed','cancelled') NOT NULL DEFAULT 'ordered',
   paid_at          DATETIME     NULL,
   paid_by          INT UNSIGNED NULL,
   created_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,

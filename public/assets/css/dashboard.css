@@ -1,0 +1,381 @@
+.dashboard-page {
+    display: grid;
+    gap: 18px;
+    padding: 22px;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.dashboard-stat,
+.dashboard-panel {
+    min-width: 0;
+    border: 1px solid #e8ebee;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.dashboard-stat {
+    display: grid;
+    min-height: 116px;
+    align-content: space-between;
+    gap: 9px;
+    padding: 17px;
+}
+
+.dashboard-stat-label {
+    color: #777f89;
+    font-size: 12px;
+}
+
+.dashboard-stat strong {
+    color: #303943;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.dashboard-stat-note {
+    color: #9299a1;
+    font-size: 11px;
+}
+
+.dashboard-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(250px, .95fr);
+    gap: 14px;
+}
+
+.dashboard-panel {
+    padding: 19px;
+}
+
+.dashboard-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.dashboard-panel-heading h2 {
+    margin: 0;
+    color: #303943;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dashboard-panel-heading p {
+    margin: 6px 0 0;
+    color: #9299a1;
+    font-size: 11px;
+}
+
+.dashboard-panel-heading time,
+.dashboard-period {
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #f5f7f8;
+    color: #777f89;
+    font-size: 11px;
+}
+
+.schedule-list,
+.room-usage-list {
+    display: grid;
+    gap: 10px;
+}
+
+.schedule-row {
+    display: grid;
+    grid-template-columns: minmax(112px, 145px) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+}
+
+.schedule-room {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.schedule-room strong {
+    overflow: hidden;
+    color: #39414b;
+    font-size: 11px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.schedule-room span {
+    color: #9299a1;
+    font-size: 10px;
+}
+
+.schedule-track {
+    position: relative;
+    min-width: 0;
+    height: 34px;
+    overflow: hidden;
+    border-radius: 5px;
+    background-color: #f6f8f7;
+    background-image: linear-gradient(to right, transparent calc(100% - 1px), #e9eeeb 1px);
+    background-size: 23.08% 100%;
+}
+
+.schedule-event {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: var(--event-left);
+    display: flex;
+    width: var(--event-width);
+    align-items: center;
+    overflow: hidden;
+    padding: 0 7px;
+    border-radius: 4px;
+    background: #e4efff;
+    color: #315d91;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.schedule-row:nth-child(3n + 2) .schedule-event {
+    background: #e8f2ea;
+    color: #477853;
+}
+
+.schedule-row:nth-child(3n) .schedule-event {
+    background: #f8eee2;
+    color: #966a36;
+}
+
+.schedule-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 9px;
+    color: #a0a6ad;
+    font-size: 10px;
+}
+
+.schedule-scale {
+    display: flex;
+    justify-content: space-between;
+    padding-left: min(155px, 30%);
+    margin-top: 7px;
+    color: #9aa1a8;
+    font-size: 9px;
+}
+
+.room-usage-list {
+    gap: 16px;
+    padding: 3px 0;
+}
+
+.room-usage-item {
+    display: grid;
+    gap: 6px;
+}
+
+.room-usage-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #69727c;
+    font-size: 11px;
+}
+
+.room-usage-heading span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.room-usage-heading span:last-child {
+    flex: 0 0 auto;
+    color: #9299a1;
+}
+
+.room-usage-track {
+    height: 4px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #edf1ee;
+}
+
+.room-usage-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #016EFB;
+}
+
+.room-usage-item:nth-child(3n + 2) .room-usage-track span {
+    background: #016EFB;
+}
+
+.room-usage-item:nth-child(3n) .room-usage-track span {
+    background: #016EFB;
+}
+
+.recent-panel {
+    padding-bottom: 5px;
+}
+
+.recent-panel .dashboard-panel-heading {
+    margin-bottom: 8px;
+}
+
+.dashboard-link {
+    flex: 0 0 auto;
+    color: #016EFB;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dashboard-link:hover {
+    color: var(--blue);
+}
+
+.recent-table-wrap {
+    overflow-x: auto;
+}
+
+.recent-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.recent-table th {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e9edef;
+    color: #8c949d;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.recent-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #edf0f1;
+    color: #626c77;
+    font-size: 11px;
+}
+
+.recent-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.recent-table td:first-child {
+    min-width: 150px;
+}
+
+.recent-table td:first-child strong,
+.table-subtext {
+    display: block;
+}
+
+.recent-table td:first-child strong {
+    color: #39414b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.table-subtext {
+    margin-top: 3px;
+    color: #9aa1a8;
+    font-size: 10px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 7px;
+    border-radius: 20px;
+    color: #68717b;
+    font-size: 10px;
+}
+
+.status-ordered {
+    color: #016EFB;
+}
+
+.status-completed {
+    color: #00c42a;
+}
+
+.status-cancelled {
+    color: #9b5b5b;
+}
+
+.dashboard-empty {
+    padding: 32px 8px;
+    margin: 0;
+    color: #9299a1;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 1050px) {
+    .dashboard-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-overview {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-page {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .dashboard-summary {
+        gap: 8px;
+    }
+
+    .dashboard-stat {
+        min-height: 104px;
+        padding: 13px;
+    }
+
+    .dashboard-stat-label {
+        min-height: 26px;
+        line-height: 1.4;
+    }
+
+    .dashboard-stat strong {
+        font-size: 21px;
+    }
+
+    .dashboard-panel {
+        padding: 15px;
+    }
+
+    .schedule-row {
+        grid-template-columns: minmax(92px, 112px) minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .schedule-scale {
+        padding-left: 119px;
+    }
+
+    .dashboard-panel-heading time {
+        max-width: 90px;
+        text-align: center;
+    }
+}
