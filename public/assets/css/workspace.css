@@ -33,19 +33,16 @@ body {
 .brand {
     position: relative;
     display: flex;
-    height: 72px;
-    flex: 0 0 72px;
+    height: 100px;
+    flex: 0 0 45px;
     align-items: center;
     width: 190px;
     padding: 0;
-    margin-bottom: 34px;
+    margin-bottom: 30px;
     overflow: hidden;
 }
 
 .brand img {
-    position: absolute;
-    bottom: 0;
-    left: 0;
     display: block;
     width: 100%;
     height: auto;

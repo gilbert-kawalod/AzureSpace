@@ -13,8 +13,6 @@
 </head>
 <body>
     <?php if ($error): ?>
-        <!-- htmlspecialchars mengubah karakter berbahaya (< > ") jadi teks biasa.
-             Wajib dipakai setiap menampilkan data dinamis, supaya tidak kena serangan XSS. -->
         <p style="color:red"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
     <form method = "POST" action="index.php?page=login-process">
