@@ -16,7 +16,7 @@ unset($_SESSION['login-error']);
     <form method="post" action="index.php?page=login-process">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
         <label>
-            Username<br>
+            Email / username<br>
             <input type="text" name="username" autocomplete="username" required>
         </label>
         <br>

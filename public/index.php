@@ -8,8 +8,10 @@ require BASE_PATH . '/app/Core/Auth.php';
 require BASE_PATH . '/app/Core/Csrf.php';
 require BASE_PATH . '/app/Models/User.php';
 require BASE_PATH . '/app/Models/Dashboard.php';
+require BASE_PATH . '/app/Models/Report.php';
 require BASE_PATH . '/app/Models/Schedule.php';
 require BASE_PATH . '/app/Models/Reservation.php';
+require BASE_PATH . '/app/Models/Settings.php';
 require BASE_PATH . '/app/Controller/BaseController.php';
 require BASE_PATH . '/app/Controller/AuthController.php';
 require BASE_PATH . '/app/Controller/DashboardController.php';
@@ -54,6 +56,15 @@ switch ($page) {
         break;
     case 'settings':
         (new SettingsController)->index();
+        break;
+    case 'settings-room-save':
+        (new SettingsController)->saveRoom();
+        break;
+    case 'settings-room-delete':
+        (new SettingsController)->deleteRoom();
+        break;
+    case 'settings-staff-save':
+        (new SettingsController)->saveStaff();
         break;
     case 'logout':
         (new AuthController)->logout();

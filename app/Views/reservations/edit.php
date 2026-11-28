@@ -63,6 +63,18 @@ $paymentLabels = [
         </p>
     <?php endif; ?>
 
+    <?php if ($reservation['status'] === 'ordered'): ?>
+        <form
+            id="reservation-cancel-form-<?= (int) $reservation['id'] ?>"
+            class="visually-hidden"
+            action="index.php?page=reservation-cancel&amp;id=<?= (int) $reservation['id'] ?>"
+            method="post"
+            data-reservation-cancel
+        >
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($viewData['csrfToken'], ENT_QUOTES, 'UTF-8') ?>">
+        </form>
+    <?php endif; ?>
+
     <form class="reservation-modal-form" action="index.php?page=reservation-edit&amp;id=<?= (int) $reservation['id'] ?>" method="post">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($viewData['csrfToken'], ENT_QUOTES, 'UTF-8') ?>">
 
@@ -142,10 +154,11 @@ $paymentLabels = [
 
         <div class="reservation-modal-actions">
             <?php if ($reservation['status'] === 'ordered'): ?>
-            <form class="reservation-cancel-form" action="index.php?page=reservation-cancel&amp;id=<?= (int) $reservation['id'] ?>" method="post" data-reservation-cancel>
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($viewData['csrfToken'], ENT_QUOTES, 'UTF-8') ?>">
-                <button class="reservation-delete-button" type="submit">Batalkan reservasi</button>
-            </form>
+                <button
+                    class="reservation-delete-button"
+                    type="submit"
+                    form="reservation-cancel-form-<?= (int) $reservation['id'] ?>"
+                >Batalkan reservasi</button>
             <?php endif; ?>
             <button class="reservation-save-button" type="submit">Simpan perubahan</button>
             

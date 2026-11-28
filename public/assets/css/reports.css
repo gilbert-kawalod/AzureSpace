@@ -1,0 +1,267 @@
+.reports-page {
+    display: grid;
+    gap: 18px;
+    padding: 22px;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.reports-toolbar {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.reports-period-form {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #777f89;
+    font-size: 12px;
+}
+
+.reports-period-form input,
+.reports-period-form button {
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1px solid #e1e6ea;
+    border-radius: 6px;
+    background: #fff;
+    color: #56616c;
+    font: inherit;
+}
+
+.reports-period-form input {
+    min-width: 165px;
+}
+
+.reports-period-form button {
+    cursor: pointer;
+}
+
+.reports-period-form button:hover {
+    border-color: #b6d2fb;
+    color: var(--blue);
+}
+
+.reports-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.report-stat,
+.report-panel {
+    min-width: 0;
+    border: 1px solid #e8ebee;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.report-stat {
+    display: grid;
+    min-height: 116px;
+    align-content: space-between;
+    gap: 9px;
+    padding: 17px;
+}
+
+.report-stat-label {
+    color: #777f89;
+    font-size: 12px;
+}
+
+.report-stat strong {
+    color: #303943;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.report-stat-note {
+    color: #9299a1;
+    font-size: 11px;
+}
+
+.reports-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, .95fr);
+    gap: 14px;
+}
+
+.report-panel {
+    padding: 19px;
+}
+
+.report-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.report-panel-heading h2 {
+    margin: 0;
+    color: #303943;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.report-panel-heading p {
+    margin: 5px 0 0;
+    color: #9299a1;
+    font-size: 12px;
+}
+
+.report-table-wrap {
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #626c77;
+    font-size: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.report-table th {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e9edef;
+    color: #8c949d;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.report-table td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #edf0f1;
+}
+
+.report-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.report-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 10px;
+}
+
+.report-status-ordered {
+    background: #fff4e5;
+    color: #a76b17;
+}
+
+.report-status-completed {
+    background: #eaf5ee;
+    color: #347b53;
+}
+
+.report-status-cancelled {
+    background: #fff0ef;
+    color: #b64e48;
+}
+
+.report-overdue-panel {
+    padding-bottom: 8px;
+}
+
+.report-overdue-heading {
+    align-items: center;
+}
+
+.report-overdue-total {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 4px;
+    text-align: right;
+}
+
+.report-overdue-total strong {
+    color: #a64646;
+    font-size: 20px;
+}
+
+.report-overdue-total span {
+    color: #9299a1;
+    font-size: 11px;
+}
+
+.report-overdue-table td:first-child {
+    min-width: 150px;
+}
+
+.report-overdue-table td:first-child strong,
+.report-subtext {
+    display: block;
+}
+
+.report-overdue-table td:first-child strong {
+    color: #39414b;
+    font-weight: 600;
+}
+
+.report-subtext {
+    margin-top: 3px;
+    color: #9aa1a8;
+    font-size: 10px;
+}
+
+.report-action-link {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.report-action-link:hover {
+    text-decoration: underline;
+}
+
+.report-empty {
+    padding: 24px 8px;
+    margin: 0;
+    color: #9299a1;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .reports-overview {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .reports-page {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .reports-summary {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .report-stat {
+        min-height: 100px;
+        padding: 14px;
+    }
+
+    .report-panel {
+        padding: 15px;
+    }
+
+    .reports-period-form {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .report-overdue-heading {
+        align-items: flex-start;
+    }
+}

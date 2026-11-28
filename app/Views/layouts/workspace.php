@@ -14,10 +14,17 @@
         <link rel="stylesheet" href="assets/css/schedule.css">
     <?php elseif ($page === 'reservations'): ?>
         <link rel="stylesheet" href="assets/css/reservations.css">
+    <?php elseif ($page === 'reports'): ?>
+        <link rel="stylesheet" href="assets/css/reports.css">
+    <?php elseif ($page === 'settings'): ?>
+        <link rel="stylesheet" href="assets/css/reservations.css">
+        <link rel="stylesheet" href="assets/css/settings.css">
     <?php endif; ?>
     <script src="assets/js/workspace.js" defer></script>
     <?php if ($page === 'reservations'): ?>
         <script src="assets/js/reservations.js" defer></script>
+    <?php elseif ($page === 'settings'): ?>
+        <script src="assets/js/settings.js" defer></script>
     <?php endif; ?>
 </head>
 <body>
