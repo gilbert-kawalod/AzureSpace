@@ -1,24 +1,43 @@
 <?php
 
-class AuthController{
-    public function showLogin(){
-        if (Auth::check()){
+class AuthController
+{
+    public function showLogin(): void
+    {
+        if (Auth::check()) {
             header('Location: index.php?page=dashboard');
+            exit;
         }
+
+        $csrfToken = Csrf::token();
         require BASE_PATH . '/app/Views/login.php';
     }
 
-    public function loginProcess(){
-        $username =trim($_POST['username'] ?? '');
-        $password =$_POST['password'] ?? '';
-
-        if ($username === '' && $password === ''){
-            $_SESSION['login-error'] = 'Email dan pasword wajib di isi.';
-            header('Location: index.php?page=login');
+    public function loginProcess(): void
+    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            http_response_code(405);
+            exit('Method not allowed');
         }
+
+        if (!Csrf::verify($_POST['csrf_token'] ?? null)) {
+            $this->redirectToLogin('Sesi formulir tidak valid. Silakan coba lagi.');
+        }
+
+        $username = $_POST['username'] ?? null;
+        $password = $_POST['password'] ?? null;
+        if (!is_string($username) || !is_string($password)) {
+            $this->redirectToLogin('Data login tidak valid.');
+        }
+
+        $username = trim($username);
+        if ($username === '' || $password === '') {
+            $this->redirectToLogin('Username dan password wajib diisi.');
+        }
+
         $user = User::searchByUsername($username);
 
-        if ($user && password_verify($password,$user['password'])){
+        if ($user !== false && password_verify($password, $user['password'])) {
             session_regenerate_id(true);
             $_SESSION['user'] = [
                 'id' => $user['id'],
@@ -28,15 +47,31 @@ class AuthController{
             header('Location: index.php?page=dashboard');
             exit;
         }
-        $_SESSION['login-error'] = 'Username atau password salah';
+
+        $this->redirectToLogin('Username atau password salah.');
+    }
+
+    public function logout(): void
+    {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+            http_response_code(405);
+            exit('Method not allowed');
+        }
+
+        if (!Csrf::verify($_POST['csrf_token'] ?? null)) {
+            http_response_code(403);
+            exit('Invalid CSRF token');
+        }
+
+        $_SESSION = [];
+        session_destroy();
         header('Location: index.php?page=login');
-        
         exit;
     }
 
-    public function logout() {
-        $_SESSION = [];
-        session_destroy();
+    private function redirectToLogin(string $message): void
+    {
+        $_SESSION['login-error'] = $message;
         header('Location: index.php?page=login');
         exit;
     }

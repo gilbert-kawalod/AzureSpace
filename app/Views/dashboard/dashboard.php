@@ -98,7 +98,11 @@ $paymentLabels = [
                     <?php endforeach; ?>
                 </div>
                 <div class="schedule-scale" aria-hidden="true">
-                    <span>08:00</span><span>11:00</span><span>14:00</span><span>17:00</span><span>21:00</span>
+                    <div class="schedule-scale-track">
+                        <?php foreach (range(8, 21) as $hour): ?>
+                            <span style="--hour-offset: <?= (($hour - 8) / 13) * 100 ?>%;"><?= sprintf('%02d:00', $hour) ?></span>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
             <?php endif; ?>
         </article>

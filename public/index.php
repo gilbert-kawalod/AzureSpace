@@ -1,13 +1,11 @@
 <?php
 
-ini_set('display_errors', 1);
-error_reporting(E_ALL); // Temporary pls delete this after development
-
 session_start();
 define('BASE_PATH', dirname(__DIR__));
 
 require BASE_PATH . '/config/database.php';
 require BASE_PATH . '/app/Core/Auth.php';
+require BASE_PATH . '/app/Core/Csrf.php';
 require BASE_PATH . '/app/Models/User.php';
 require BASE_PATH . '/app/Models/Dashboard.php';
 require BASE_PATH . '/app/Models/Schedule.php';
@@ -19,6 +17,10 @@ require BASE_PATH . '/app/Controller/ReservationController.php';
 require BASE_PATH . '/app/Controller/ScheduleController.php';
 require BASE_PATH . '/app/Controller/ReportController.php';
 require BASE_PATH . '/app/Controller/SettingsController.php';
+
+if (Auth::check()) {
+    Reservation::completePastPaidReservations();
+}
 
 $page = $_GET['page'] ?? (Auth::check() ? 'dashboard' : 'login');
 
@@ -40,6 +42,9 @@ switch ($page) {
         break;
     case 'reservation-edit':
         (new ReservationController)->edit();
+        break;
+    case 'reservation-cancel':
+        (new ReservationController)->cancel();
         break;
     case 'schedule':
         (new ScheduleController)->index();

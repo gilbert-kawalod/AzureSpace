@@ -118,18 +118,34 @@ body {
     font-size: 10px;
 }
 
+.logout-form {
+    margin: 0;
+}
+
 .logout-link {
+    appearance: none;
+    -webkit-appearance: none;
     display: grid;
     width: 34px;
     height: 34px;
     flex: 0 0 34px;
     place-items: center;
     border-radius: 5px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: var(--blue);
+    font: inherit;
+    cursor: pointer;
 }
 
 .logout-link:hover {
     background: #e8f1ff;
+}
+
+.logout-link:focus-visible {
+    outline: 2px solid rgba(1, 110, 251, .35);
+    outline-offset: 2px;
 }
 
 .logout-link svg {
@@ -170,24 +186,6 @@ body {
 
 .page-content {
     min-height: calc(100vh - 64px);
-}
-
-.status-badge {
-    display: inline-block;
-    color: #68717b;
-    font-size: 10px;
-}
-
-.status-ordered {
-    color: #016EFB;
-}
-
-.status-completed {
-    color: #00c42a;
-}
-
-.status-cancelled {
-    color: #9b5b5b;
 }
 
 .visually-hidden {

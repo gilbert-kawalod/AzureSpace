@@ -16,6 +16,9 @@
         <link rel="stylesheet" href="assets/css/reservations.css">
     <?php endif; ?>
     <script src="assets/js/workspace.js" defer></script>
+    <?php if ($page === 'reservations'): ?>
+        <script src="assets/js/reservations.js" defer></script>
+    <?php endif; ?>
 </head>
 <body>
     <?php

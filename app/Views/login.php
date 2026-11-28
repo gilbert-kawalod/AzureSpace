@@ -1,28 +1,30 @@
 <?php
- $error = $_SESSION['login-error'] ?? null;
- unset($_SESSION['login-error']);
-
+$error = $_SESSION['login-error'] ?? null;
+unset($_SESSION['login-error']);
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
-    <link rel="stylesheet" href="belajar.css">
+    <title>Masuk | AzureSpace</title>
 </head>
 <body>
     <?php if ($error): ?>
-        <p style="color:red"><?= htmlspecialchars($error) ?></p>
+        <p role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
     <?php endif; ?>
-    <form method = "POST" action="index.php?page=login-process">
-        <label>Username<br>
-        <input type="username" name="username" required></label>
+    <form method="post" action="index.php?page=login-process">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+        <label>
+            Username<br>
+            <input type="text" name="username" autocomplete="username" required>
+        </label>
         <br>
-        <label>Password<br>
-        <input type="password" name="password" required></label>
-        <button type="submit">Login </button>
-</form>
-<script src="belajar.js"></script>
+        <label>
+            Password<br>
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Masuk</button>
+    </form>
 </body>
 </html>

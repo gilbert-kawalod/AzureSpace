@@ -2,6 +2,7 @@
 $filters = $viewData['filters'];
 $rooms = $viewData['rooms'];
 $reservations = $viewData['reservations'];
+$createForm = $viewData['createForm'];
 
 $monthNames = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 $formatDate = static function (string $date) use ($monthNames): string {
@@ -64,8 +65,19 @@ $paymentLabels = [
             <button class="reservation-filter-button" type="submit">Filter</button>
         </form>
 
-        <a class="reservation-create-button" href="index.php?page=reservation-create">Reservasi baru</a>
+        <button
+            class="reservation-create-button"
+            type="button"
+            data-reservation-open
+            aria-haspopup="dialog"
+        >Reservasi baru</button>
     </div>
+
+    <?php if ($viewData['createSuccess'] !== null): ?>
+        <p class="reservation-success" role="status">
+            <?= htmlspecialchars($viewData['createSuccess'], ENT_QUOTES, 'UTF-8') ?>
+        </p>
+    <?php endif; ?>
 
     <?php if ($reservations === []): ?>
         <p class="reservation-empty">Tidak ada reservasi yang cocok dengan filter.</p>
@@ -106,12 +118,17 @@ $paymentLabels = [
                             </td>
                             <td><?= htmlspecialchars($paymentLabels[$paymentStatus] ?? $paymentStatus, ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
-                                <a class="reservation-edit-button" href="index.php?page=reservation-edit&amp;id=<?= (int) $reservation['id'] ?>">Edit</a>
+                                <a class="reservation-edit-button" href="index.php?page=reservations&amp;edit=<?= (int) $reservation['id'] ?>">Edit</a>
                             </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
+    <?php endif; ?>
+
+    <?php require BASE_PATH . '/app/Views/reservations/create.php'; ?>
+    <?php if ($viewData['editReservation'] !== null): ?>
+        <?php require BASE_PATH . '/app/Views/reservations/edit.php'; ?>
     <?php endif; ?>
 </section>

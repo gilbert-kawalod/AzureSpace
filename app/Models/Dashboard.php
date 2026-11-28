@@ -48,7 +48,6 @@ class Dashboard
             "SELECT
                 room.id AS room_id,
                 room.room_name,
-                room.capacity,
                 reservation.id AS reservation_id,
                 reservation.customer_name,
                 reservation.start_time,
@@ -70,7 +69,6 @@ class Dashboard
             if (!isset($rooms[$roomId])) {
                 $rooms[$roomId] = [
                     'name' => $row['room_name'],
-                    'capacity' => (int) $row['capacity'],
                     'reservations' => [],
                 ];
             }
