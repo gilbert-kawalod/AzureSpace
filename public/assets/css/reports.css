@@ -143,29 +143,6 @@
     border-bottom: 0;
 }
 
-.report-status {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 9px;
-    border-radius: 12px;
-    font-size: 10px;
-}
-
-.report-status-ordered {
-    background: #fff4e5;
-    color: #a76b17;
-}
-
-.report-status-completed {
-    background: #eaf5ee;
-    color: #347b53;
-}
-
-.report-status-cancelled {
-    background: #fff0ef;
-    color: #b64e48;
-}
-
 .report-overdue-panel {
     padding-bottom: 8px;
 }

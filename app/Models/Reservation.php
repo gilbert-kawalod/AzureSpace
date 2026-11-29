@@ -11,9 +11,15 @@ class Reservation
              SET status = 'completed'
              WHERE status = 'ordered'
                AND payment_status = 'paid'
-               AND reservation_date < :today"
+               AND (
+                    reservation_date < CURRENT_DATE
+                    OR (
+                        reservation_date = CURRENT_DATE
+                        AND end_time <= CURRENT_TIME
+                    )
+               )"
         );
-        $stmt->execute(['today' => date('Y-m-d')]);
+        $stmt->execute();
     }
 
     public static function getActiveRooms(): array
@@ -237,7 +243,8 @@ class Reservation
                     end_time = :end_time,
                     total = COALESCE(:total, total),
                     payment_status = :payment_status
-                 WHERE id = :reservation_id'
+                 WHERE id = :reservation_id
+                   AND status = \'ordered\''
             );
             $updateStmt->execute([
                 'clear_paid_at' => $reservation['payment_status'] === 'unpaid' ? 1 : 0,
@@ -254,6 +261,17 @@ class Reservation
                 'payment_status' => $reservation['payment_status'],
                 'reservation_id' => $reservationId,
             ]);
+
+            if ($updateStmt->rowCount() === 0) {
+                $statusStmt = $pdo->prepare(
+                    'SELECT status FROM reservations WHERE id = :reservation_id'
+                );
+                $statusStmt->execute(['reservation_id' => $reservationId]);
+
+                if ($statusStmt->fetchColumn() !== 'ordered') {
+                    return false;
+                }
+            }
 
             if ($scheduleChanged) {
                 $pdo->commit();

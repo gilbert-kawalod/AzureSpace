@@ -148,8 +148,7 @@
     text-align: center;
 }
 
-.settings-notice,
-.settings-form-error {
+.settings-notice {
     padding: 10px 12px;
     margin: 0;
     border: 1px solid #cce8d8;
@@ -159,8 +158,7 @@
     font-size: 12px;
 }
 
-.settings-notice-error,
-.settings-form-error {
+.settings-notice-error {
     border-color: #f0d0d0;
     background: #fff5f5;
     color: #a64646;

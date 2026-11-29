@@ -84,7 +84,7 @@ $formatDate = static function (string $date): string {
                         <?php foreach ($statusLabels as $status => $label): ?>
                             <tr>
                                 <td>
-                                    <span class="report-status report-status-<?= htmlspecialchars($status, ENT_QUOTES, 'UTF-8') ?>">
+                                    <span>
                                         <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>
                                     </span>
                                 </td>
@@ -135,7 +135,6 @@ $formatDate = static function (string $date): string {
         <div class="report-panel-heading report-overdue-heading">
             <div>
                 <h2>Tagihan reservasi belum lunas</h2>
-                <p>Reservasi yang waktu pemakaiannya sudah lewat dan belum dibayar</p>
             </div>
             <div class="report-overdue-total">
                 <strong><?= count($overdueUnpaid) ?></strong>

@@ -34,6 +34,7 @@ class ReservationController extends BaseController
                 http_response_code(404);
                 exit('Reservation not found');
             }
+            $this->ensureReservationIsEditable($editReservation);
 
             $editRooms = $rooms;
             if (!in_array((int) $editReservation['room_id'], array_column($editRooms, 'id'), true)) {
@@ -146,6 +147,7 @@ class ReservationController extends BaseController
             http_response_code(404);
             exit('Reservation not found');
         }
+        $this->ensureReservationIsEditable($reservation);
 
         if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $formData = $this->getEditFormData();
@@ -192,6 +194,11 @@ class ReservationController extends BaseController
             );
 
             if (!$updated) {
+                $currentReservation = Reservation::getById($reservationId);
+                if ($currentReservation !== false) {
+                    $this->ensureReservationIsEditable($currentReservation);
+                }
+
                 $this->redirectEditWithError(
                     $reservationId,
                     'Ruangan tidak tersedia pada jadwal tersebut atau jadwalnya bentrok.',
@@ -249,6 +256,14 @@ class ReservationController extends BaseController
         }
 
         return null;
+    }
+
+    private function ensureReservationIsEditable(array $reservation): void
+    {
+        if ($reservation['status'] !== 'ordered') {
+            http_response_code(409);
+            exit('Reservasi yang selesai atau dibatalkan tidak dapat diubah.');
+        }
     }
 
     private function validateTimeRange(array $formData): ?string

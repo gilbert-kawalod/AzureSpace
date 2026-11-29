@@ -118,7 +118,9 @@ $paymentLabels = [
                             </td>
                             <td><?= htmlspecialchars($paymentLabels[$paymentStatus] ?? $paymentStatus, ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
-                                <a class="reservation-edit-button" href="index.php?page=reservations&amp;edit=<?= (int) $reservation['id'] ?>">Edit</a>
+                                <?php if ($status === 'ordered'): ?>
+                                    <a class="reservation-edit-button" href="index.php?page=reservations&amp;edit=<?= (int) $reservation['id'] ?>">Edit</a>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>

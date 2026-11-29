@@ -107,7 +107,7 @@ $paymentLabels = [
             <?php endif; ?>
         </article>
 
-        <article class="dashboard-panel usage-panel">
+        <article class="dashboard-panel">
             <div class="dashboard-panel-heading">
                 <div>
                     <h2>Pemakaian ruangan</h2>

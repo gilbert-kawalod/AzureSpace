@@ -76,7 +76,6 @@ class SettingsController extends BaseController
                 'staff' => Settings::getStaff(),
                 'csrfToken' => Csrf::token(),
                 'modal' => $modal,
-                'modalId' => $modalId,
                 'editRoom' => $editRoom,
                 'editStaff' => $editStaff,
                 'notice' => $notice,

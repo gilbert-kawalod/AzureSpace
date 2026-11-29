@@ -12,7 +12,7 @@
         <button class="reservation-modal-close" type="button" data-reservation-close aria-label="Tutup">×</button>
     </div>
 
-    <form class="reservation-modal-form" action="index.php?page=reservation-create" method="post" data-reservation-form>
+    <form class="reservation-modal-form" action="index.php?page=reservation-create" method="post">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($viewData['csrfToken'], ENT_QUOTES, 'UTF-8') ?>">
 
         <?php if ($viewData['createError'] !== null): ?>

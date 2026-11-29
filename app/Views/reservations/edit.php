@@ -39,7 +39,7 @@ $paymentLabels = [
 ];
 ?>
 <dialog
-    class="reservation-modal reservation-edit-modal"
+    class="reservation-modal"
     data-reservation-modal="edit"
     data-open="true"
     aria-labelledby="reservation-edit-title"

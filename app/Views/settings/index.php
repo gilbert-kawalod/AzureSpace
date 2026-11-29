@@ -121,7 +121,7 @@ $noticeForModal = $notice !== null && $notice['type'] === 'error'
     </div>
 
     <dialog
-        class="reservation-modal settings-modal"
+        class="reservation-modal"
         data-settings-modal="room-create"
         data-open="<?= $modal === 'room-create' ? 'true' : 'false' ?>"
         aria-labelledby="room-create-title"
@@ -161,7 +161,7 @@ $noticeForModal = $notice !== null && $notice['type'] === 'error'
 
     <?php if ($roomEditForm !== []): ?>
         <dialog
-            class="reservation-modal settings-modal"
+            class="reservation-modal"
             data-settings-modal="room-edit"
             data-open="<?= $modal === 'room-edit' ? 'true' : 'false' ?>"
             aria-labelledby="room-edit-title"
@@ -202,7 +202,7 @@ $noticeForModal = $notice !== null && $notice['type'] === 'error'
     <?php endif; ?>
 
     <dialog
-        class="reservation-modal settings-modal"
+        class="reservation-modal"
         data-settings-modal="staff-create"
         data-open="<?= $modal === 'staff-create' ? 'true' : 'false' ?>"
         aria-labelledby="staff-create-title"
@@ -250,7 +250,7 @@ $noticeForModal = $notice !== null && $notice['type'] === 'error'
 
     <?php if ($staffEditForm !== []): ?>
         <dialog
-            class="reservation-modal settings-modal"
+            class="reservation-modal"
             data-settings-modal="staff-edit"
             data-open="<?= $modal === 'staff-edit' ? 'true' : 'false' ?>"
             aria-labelledby="staff-edit-title"

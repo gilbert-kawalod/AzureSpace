@@ -77,14 +77,11 @@ body {
 .nav-link.is-active {
     color: var(--blue);
     background: #e8f1ff;
+    font-weight: 600;
 }
 
 .nav-link:hover {
     color: var(--blue);
-}
-
-.nav-link.is-active {
-    font-weight: 600;
 }
 
 .sidebar-account {

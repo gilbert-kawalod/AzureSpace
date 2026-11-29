@@ -150,10 +150,6 @@
     text-decoration: none;
 }
 
-.reservation-edit-button:hover {
-    color: var(--blue);
-}
-
 .reservation-empty {
     padding: 34px 12px;
     margin: 0;
@@ -448,9 +444,6 @@
         margin: 15px 17px 0;
     }
 
-    .reservation-cancel-form {
-        padding: 14px 17px 18px;
-    }
 }
 
 @media (max-width: 520px) {
